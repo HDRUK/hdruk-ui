@@ -1,3 +1,4 @@
+import Divider from "@mui/material/Divider";
 import MenuItem from "@mui/material/MenuItem";
 import { Dropdown } from "./Dropdown";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -9,15 +10,13 @@ const meta: Meta<typeof Dropdown> = {
   args: {
     label: "Country",
     defaultValue: "",
+    options: [
+      { label: "England", value: "england" },
+      { label: "Northern Ireland", value: "northern-ireland" },
+      { label: "Scotland", value: "scotland" },
+      { label: "Wales", value: "wales" },
+    ],
   },
-  render: args => (
-    <Dropdown {...args}>
-      <MenuItem value="england">England</MenuItem>
-      <MenuItem value="northern-ireland">Northern Ireland</MenuItem>
-      <MenuItem value="scotland">Scotland</MenuItem>
-      <MenuItem value="wales">Wales</MenuItem>
-    </Dropdown>
-  ),
 };
 
 export default meta;
@@ -44,4 +43,16 @@ export const WithHelperText: Story = {
 
 export const WithError: Story = {
   args: { error: true, helperText: "Select a country" },
+};
+
+export const WithItems: Story = {
+  args: { options: undefined },
+  render: args => (
+    <Dropdown {...args}>
+      <MenuItem value="england">England</MenuItem>
+      <MenuItem value="wales">Wales</MenuItem>
+      <Divider />
+      <MenuItem value="elsewhere">Outside the UK</MenuItem>
+    </Dropdown>
+  ),
 };

@@ -1,13 +1,21 @@
 "use client";
 
 import * as React from "react";
+import MenuItem from "@mui/material/MenuItem";
 import { useThemeProps } from "@mui/material/styles";
+import { isEmpty } from "../../utils/value";
 import {
   DropdownList,
   DropdownPlaceholder,
   DropdownRoot,
 } from "./Dropdown.styles";
 import type { OutlinedTextFieldProps } from "@mui/material/TextField";
+
+export interface DropdownOption {
+  label: React.ReactNode;
+  value: string | number;
+  disabled?: boolean;
+}
 
 export interface DropdownProps extends Omit<
   OutlinedTextFieldProps,
@@ -22,13 +30,8 @@ export interface DropdownProps extends Omit<
 > {
   placeholder?: string;
   labelPlacement?: "top" | "start";
+  options?: DropdownOption[];
 }
-
-const isEmpty = (value: unknown) =>
-  value === undefined ||
-  value === null ||
-  value === "" ||
-  (Array.isArray(value) && value.length === 0);
 
 const labelFor = (children: React.ReactNode, value: unknown) => {
   const option = React.Children.toArray(children).find(
@@ -50,10 +53,22 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
     const {
       placeholder = "Please select",
       labelPlacement = "top",
+      options,
       slotProps,
       children,
       ...rest
     } = useThemeProps({ props: inProps, name: "HdrukDropdown" });
+
+    const items = options
+      ? options.map(option => (
+          <MenuItem
+            key={option.value}
+            value={option.value}
+            disabled={option.disabled}>
+            {option.label}
+          </MenuItem>
+        ))
+      : children;
 
     const selectSlot =
       slotProps && typeof slotProps.select === "object" ? slotProps.select : {};
@@ -70,8 +85,8 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
       }
 
       return Array.isArray(value)
-        ? value.map(item => labelFor(children, item)).join(", ")
-        : labelFor(children, value);
+        ? value.map(item => labelFor(items, item)).join(", ")
+        : labelFor(items, value);
     };
 
     return (
@@ -93,7 +108,7 @@ export const Dropdown = React.forwardRef<HTMLDivElement, DropdownProps>(
             },
           },
         }}>
-        {children}
+        {items}
       </DropdownRoot>
     );
   }

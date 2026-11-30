@@ -128,6 +128,63 @@ describe("Dropdown", () => {
     );
   });
 
+  describe("options", () => {
+    const countries = [
+      { label: "England", value: "england" },
+      { label: "Wales", value: "wales" },
+      { label: "Scotland", value: "scotland", disabled: true },
+    ];
+
+    const renderWithOptions = (
+      props: Partial<React.ComponentProps<typeof Dropdown>> = {}
+    ) =>
+      render(<Dropdown label="Country" options={countries} {...props} />);
+
+    it("selects an option by its value", async () => {
+      const user = userEvent.setup();
+      const onChange = jest.fn();
+      renderWithOptions({ defaultValue: "", onChange });
+
+      await user.click(combobox());
+      await user.click(screen.getByRole("option", { name: "Wales" }));
+
+      expect(onChange.mock.calls[0][0].target.value).toBe("wales");
+      expect(combobox()).toHaveTextContent("Wales");
+    });
+
+    it("shows the chosen option's label, not its value", () => {
+      renderWithOptions({ value: "england", onChange: jest.fn() });
+
+      expect(combobox()).toHaveTextContent("England");
+      expect(combobox()).not.toHaveTextContent("england");
+    });
+
+    it("disables an option marked disabled", async () => {
+      const user = userEvent.setup();
+      renderWithOptions({ defaultValue: "" });
+
+      await user.click(combobox());
+
+      expect(screen.getByRole("option", { name: "Scotland" })).toHaveAttribute(
+        "aria-disabled",
+        "true"
+      );
+    });
+
+    it("renders options in place of children", async () => {
+      const user = userEvent.setup();
+      render(
+        <Dropdown label="Country" options={countries} defaultValue="">
+          <MenuItem value="other">Other</MenuItem>
+        </Dropdown>
+      );
+
+      await user.click(combobox());
+
+      expect(screen.getAllByRole("option")).toHaveLength(countries.length);
+    });
+  });
+
   describe("labelPlacement", () => {
     it("stacks the label above the field by default", () => {
       renderDropdown();
