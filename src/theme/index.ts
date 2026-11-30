@@ -574,8 +574,9 @@ export const themeOptions: ThemeOptions = {
     MuiSelect: {
       defaultProps: { displayEmpty: true },
       styleOverrides: {
-        outlined: ({ theme }) => ({
-          "& .MuiSelect-icon": { color: theme.palette.text.secondary },
+        iconOutlined: ({ theme }) => ({
+          color: theme.palette.text.secondary,
+          "&.Mui-disabled": { color: theme.palette.text.disabled },
         }),
       },
     },
