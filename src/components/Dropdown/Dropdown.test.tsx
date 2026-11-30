@@ -37,8 +37,23 @@ const emitted = (el: Element, selectorPart: string, property: string) => {
     .pop();
 };
 
+const rgb = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
 describe("Dropdown", () => {
   describe("arrow", () => {
+    it("colours the arrow like the label", () => {
+      renderDropdown();
+
+      const icon = fieldRoot().querySelector(".MuiSelect-icon")!;
+
+      expect(getComputedStyle(icon).color).toBe(
+        rgb(theme.palette.text.secondaryDefault)
+      );
+    });
+
     it("fades the arrow when disabled", () => {
       renderDropdown({ disabled: true });
 

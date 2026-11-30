@@ -575,7 +575,7 @@ export const themeOptions: ThemeOptions = {
       defaultProps: { displayEmpty: true },
       styleOverrides: {
         iconOutlined: ({ theme }) => ({
-          color: theme.palette.text.secondary,
+          color: theme.palette.text.secondaryDefault,
           "&.Mui-disabled": { color: theme.palette.text.disabled },
         }),
       },
