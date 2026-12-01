@@ -684,6 +684,8 @@ describe("component theme keys", () => {
       "MuiSnackbarContent",
       "MuiSwitch",
       "MuiTab",
+      "MuiTable",
+      "MuiTableCell",
       "MuiTabs",
       "MuiTextField",
       "MuiToolbar",
