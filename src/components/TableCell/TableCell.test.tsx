@@ -1,3 +1,4 @@
+import type { ComponentPropsWithRef } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import MuiTableCell from "@mui/material/TableCell";
@@ -8,22 +9,34 @@ import { render, screen } from "../../../test/renderWithTheme";
 import { tokens } from "../../theme";
 import { Button } from "../Button";
 import { TableCell } from "./TableCell";
-import type { TableCellProps } from "./TableCell";
 import type { RenderWithThemeOptions } from "../../../test/renderWithTheme";
 
+type CellProps = ComponentPropsWithRef<typeof TableCell>;
+
 const renderCell = (
-  props: Omit<TableCellProps, "ref"> = {},
+  { children = "Cell", ...props }: CellProps = {},
   options?: RenderWithThemeOptions
 ) =>
   render(
     <Table>
       <TableBody>
         <TableRow>
-          <TableCell {...props}>Cell</TableCell>
+          <TableCell {...props}>{children}</TableCell>
         </TableRow>
       </TableBody>
     </Table>,
     options
+  );
+
+const renderHeader = (props: CellProps = {}) =>
+  render(
+    <Table>
+      <TableHead>
+        <TableRow>
+          <TableCell {...props}>Last Activity</TableCell>
+        </TableRow>
+      </TableHead>
+    </Table>
   );
 
 const cell = () => screen.getByRole("cell");
@@ -44,15 +57,7 @@ describe("TableCell", () => {
   it("forwards a ref to the cell element", () => {
     const ref = { current: null as HTMLTableCellElement | null };
 
-    render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell ref={ref}>Cell</TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    );
+    renderCell({ ref });
 
     expect(ref.current).toBe(cell());
   });
@@ -64,16 +69,13 @@ describe("TableCell", () => {
     expect(cell()).not.toHaveAttribute("disabled");
   });
 
-  it("marks an error cell with MUI's error state class", () => {
-    renderCell({ error: true });
+  it.each([
+    ["error", "Mui-error"],
+    ["disabled", "Mui-disabled"],
+  ] as const)("marks a %s cell with MUI's state class", (state, className) => {
+    renderCell({ [state]: true });
 
-    expect(cell()).toHaveClass("Mui-error");
-  });
-
-  it("marks a disabled cell with MUI's disabled state class", () => {
-    renderCell({ disabled: true });
-
-    expect(cell()).toHaveClass("Mui-disabled");
+    expect(cell()).toHaveClass(className);
   });
 
   it("keeps a caller's className alongside the state classes", () => {
@@ -104,21 +106,10 @@ describe("TableCell theme integration", () => {
 });
 
 describe("TableCell description", () => {
-  const renderHeader = () =>
-    render(
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableCell description="When the dataset was last updated">
-              Last Activity
-            </TableCell>
-          </TableRow>
-        </TableHead>
-      </Table>
-    );
+  const description = "When the dataset was last updated";
 
   it("keeps the header's label as its accessible name", () => {
-    renderHeader();
+    renderHeader({ description });
 
     expect(
       screen.getByRole("columnheader", { name: "Last Activity" })
@@ -127,15 +118,13 @@ describe("TableCell description", () => {
 
   it("shows the description in a tooltip when the label gets keyboard focus", async () => {
     const user = userEvent.setup();
-    renderHeader();
+    renderHeader({ description });
 
     await user.tab();
 
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "When the dataset was last updated"
-    );
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(description);
     expect(screen.getByText("Last Activity")).toHaveAccessibleDescription(
-      "When the dataset was last updated"
+      description
     );
   });
 
@@ -169,25 +158,33 @@ describe("TableCell styles", () => {
     expect(tableStyle.borderLeftWidth).toBe(`${tokens.stroke.thin}px`);
   });
 
-  it("pads a body cell 6px by 8px and holds it at the 44px cell height", () => {
-    renderCell();
+  it.each([
+    ["our", TableCell],
+    ["MUI's", MuiTableCell],
+  ] as const)("pads %s cell 6px by 8px at the 44px cell height", (_, Cell) => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <Cell>Cell</Cell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    );
 
     const style = getComputedStyle(cell());
     expect(style.padding).toBe("6px 8px");
     expect(style.height).toBe("44px");
   });
 
-  it("pads a checkbox cell like every other cell", () => {
-    renderCell({ padding: "checkbox" });
+  it.each(["medium", "small"] as const)(
+    "pads a %s checkbox cell like every other cell",
+    size => {
+      renderCell({ padding: "checkbox", size });
 
-    expect(getComputedStyle(cell()).padding).toBe("6px 8px");
-  });
-
-  it("pads a small checkbox cell like every other cell", () => {
-    renderCell({ padding: "checkbox", size: "small" });
-
-    expect(getComputedStyle(cell()).padding).toBe("6px 8px");
-  });
+      expect(getComputedStyle(cell()).padding).toBe("6px 8px");
+    }
+  );
 
   it("pads a checkbox in any cell 3px", () => {
     renderCell();
@@ -206,38 +203,11 @@ describe("TableCell styles", () => {
   });
 
   it("pads a cell holding a button 1px by 8px", () => {
-    render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <TableCell>
-              <Button>Label</Button>
-            </TableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    );
+    renderCell({ children: <Button>Label</Button> });
 
     expect(emittedRules(`:where(:has(> .MuiButton-root))`)).toEqual([
       expect.stringContaining("padding: 1px 8px;"),
     ]);
-  });
-
-  it("styles a raw MUI TableCell identically", () => {
-    render(
-      <Table>
-        <TableBody>
-          <TableRow>
-            <MuiTableCell>Cell</MuiTableCell>
-          </TableRow>
-        </TableBody>
-      </Table>
-    );
-
-    const style = getComputedStyle(cell());
-    expect(style.padding).toBe("6px 8px");
-    expect(style.height).toBe("44px");
-    expect(style.borderBottomWidth).toBe(`${tokens.stroke.thin}px`);
   });
 
   it("keeps MUI's zero padding for padding none", () => {
@@ -247,15 +217,7 @@ describe("TableCell styles", () => {
   });
 
   it("fills a header cell with background.default", () => {
-    render(
-      <Table>
-        <TableHead>
-          <TableRow>
-            <TableCell>Header</TableCell>
-          </TableRow>
-        </TableHead>
-      </Table>
-    );
+    renderHeader();
 
     expect(
       getComputedStyle(screen.getByRole("columnheader")).backgroundColor

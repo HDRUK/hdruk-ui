@@ -118,22 +118,11 @@ export const HeaderWithTooltip: Story = {
           ))}
         </TableRow>
       </TableHead>
-      <TableBody>
-        <TableRow>
-          <TableCell {...args}>8 Mar 2026</TableCell>
-          <TableCell {...args} error>
-            8 Mar 2026
-          </TableCell>
-          <TableCell {...args} disabled>
-            8 Mar 2026
-          </TableCell>
-        </TableRow>
-      </TableBody>
     </Table>
   ),
 };
 
-export const DoubleText: Story = {
+export const MultiLine: Story = {
   render: args => (
     <Table>
       <TableBody>
@@ -147,24 +136,12 @@ export const DoubleText: Story = {
                 {row.dataset}
               </Typography>
             </TableCell>
+            <TableCell {...args}>
+              Environmental Factors and Respiratory Disease across urban and
+              rural populations
+            </TableCell>
           </TableRow>
         ))}
-      </TableBody>
-    </Table>
-  ),
-};
-
-export const MultiLine: Story = {
-  render: args => (
-    <Table>
-      <TableBody>
-        <TableRow>
-          <TableCell {...args}>Environmental Factors</TableCell>
-          <TableCell {...args}>
-            Environmental Factors and Respiratory Disease across urban and rural
-            populations
-          </TableCell>
-        </TableRow>
       </TableBody>
     </Table>
   ),
