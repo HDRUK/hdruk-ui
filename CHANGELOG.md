@@ -1,3 +1,10 @@
+# [1.14.0](https://github.com/HDRUK/hdruk-ui/compare/v1.13.0...v1.14.0) (2026-12-01)
+
+
+### Features
+
+* **GAT-9260:** Add Table theming and TableCell ([#70](https://github.com/HDRUK/hdruk-ui/issues/70)) ([3f7a350](https://github.com/HDRUK/hdruk-ui/commit/3f7a3502dce5bfb07c9b791e820941b1dc0a00b6))
+
 # [1.13.0](https://github.com/HDRUK/hdruk-ui/compare/v1.12.0...v1.13.0) (2026-11-26)
 
 

@@ -11,5 +11,6 @@ export * from "./Loading";
 export * from "./MenuDropdown";
 export * from "./MenuItem";
 export * from "./SearchBar";
+export * from "./TableCell";
 export * from "./Header";
 export * from "./Footer";

@@ -929,6 +929,53 @@ export const themeOptions: ThemeOptions = {
       },
     },
 
+    /* ----- Tables ----- */
+    MuiTable: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          backgroundColor: theme.palette.background.paper,
+          borderTop: `${tokens.stroke.thin}px solid ${theme.palette.divider}`,
+          borderLeft: `${tokens.stroke.thin}px solid ${theme.palette.divider}`,
+        }),
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          height: theme.spacing(5.5),
+          padding: theme.spacing(0.75, 1),
+          borderRight: `${tokens.stroke.thin}px solid ${theme.palette.divider}`,
+          borderBottom: `${tokens.stroke.thin}px solid ${theme.palette.divider}`,
+          "&.Mui-error": {
+            backgroundColor: theme.palette.error.light,
+            color: theme.palette.text.error,
+          },
+          "&.Mui-disabled": {
+            color: theme.palette.text.disabled,
+          },
+          "& .MuiCheckbox-root": {
+            padding: theme.spacing(0.375),
+          },
+          "& .MuiFormControlLabel-root": {
+            marginLeft: 0,
+          },
+          "&.MuiTableCell-paddingCheckbox": {
+            width: theme.spacing(6),
+            padding: theme.spacing(0.75, 1),
+          },
+          "&:where(:has(> .MuiButton-root))": {
+            padding: theme.spacing(0.125, 1),
+          },
+        }),
+        head: ({ theme }) => ({
+          backgroundColor: theme.palette.background.default,
+        }),
+        paddingNone: {
+          padding: 0,
+        },
+      },
+    },
+
     /* ----- Lists & Nav ----- */
     MuiListItemButton: {
       styleOverrides: {
