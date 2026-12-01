@@ -3,6 +3,7 @@ import type { ButtonProps } from "@/components/Button";
 import type { ChipProps } from "@/components/Chip";
 import type { DateRangeCalendarProps } from "@/components/DateRangeCalendar";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
+import type { DropdownProps } from "@/components/Dropdown";
 import type { IconButtonProps } from "@/components/IconButton";
 import type { LeftNavProps } from "@/components/LeftNav";
 import type { LoadingProps } from "@/components/Loading";
@@ -96,6 +97,7 @@ declare module "@mui/material/styles" {
     HdrukLeftNav: Partial<LeftNavProps>;
     HdrukDateRangeCalendar: Partial<DateRangeCalendarProps>;
     HdrukDateRangePicker: Partial<DateRangePickerProps>;
+    HdrukDropdown: Partial<DropdownProps>;
     HdrukTableCell: Partial<TableCellProps>;
   }
   interface ComponentNameToClassKey {
@@ -146,6 +148,7 @@ declare module "@mui/material/styles" {
       | "shortcuts"
       | "shortcut"
       | "footer";
+    HdrukDropdown: "root" | "placeholder" | "list";
     HdrukTableCell: "root" | "description";
   }
   interface Components<Theme = unknown> extends PickerComponents<Theme> {
@@ -198,6 +201,11 @@ declare module "@mui/material/styles" {
       defaultProps?: ComponentsPropsList["HdrukDateRangePicker"];
       styleOverrides?: ComponentsOverrides<Theme>["HdrukDateRangePicker"];
       variants?: ComponentsVariants<Theme>["HdrukDateRangePicker"];
+    };
+    HdrukDropdown?: {
+      defaultProps?: ComponentsPropsList["HdrukDropdown"];
+      styleOverrides?: ComponentsOverrides<Theme>["HdrukDropdown"];
+      variants?: ComponentsVariants<Theme>["HdrukDropdown"];
     };
     HdrukTableCell?: {
       defaultProps?: ComponentsPropsList["HdrukTableCell"];
