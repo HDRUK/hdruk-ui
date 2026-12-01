@@ -1,3 +1,10 @@
+# [1.15.0](https://github.com/HDRUK/hdruk-ui/compare/v1.14.0...v1.15.0) (2026-12-01)
+
+
+### Features
+
+* **GAT-9377:** Add dropdown component ([#69](https://github.com/HDRUK/hdruk-ui/issues/69)) ([684d527](https://github.com/HDRUK/hdruk-ui/commit/684d5277ec14e1c33db29d77426150a2a36526c0))
+
 # [1.14.0](https://github.com/HDRUK/hdruk-ui/compare/v1.13.0...v1.14.0) (2026-12-01)
 
 
