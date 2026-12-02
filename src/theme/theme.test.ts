@@ -647,6 +647,7 @@ describe("component theme keys", () => {
     expect(Object.keys(theme.components ?? {}).sort()).toEqual([
       "HdrukChip",
       "HdrukLoading",
+      "HdrukTab",
       "MuiAlert",
       "MuiAutocomplete",
       "MuiButton",
