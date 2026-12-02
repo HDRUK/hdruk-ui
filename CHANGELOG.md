@@ -1,3 +1,10 @@
+# [1.16.0](https://github.com/HDRUK/hdruk-ui/compare/v1.15.0...v1.16.0) (2026-12-02)
+
+
+### Features
+
+* **GAT-9258:** Add Tabs and Tab components ([#72](https://github.com/HDRUK/hdruk-ui/issues/72)) ([908304c](https://github.com/HDRUK/hdruk-ui/commit/908304c467dd67df3d39508ca4fe94b904e938a0))
+
 # [1.15.0](https://github.com/HDRUK/hdruk-ui/compare/v1.14.0...v1.15.0) (2026-12-01)
 
 
