@@ -74,7 +74,7 @@ export const tokens = {
   status,
   background,
   text,
-  stroke: { thin: 1, medium: 2, thick: 3 },
+  stroke: { thin: 1, medium: 2, thick: 3, extraThick: 4 },
   radius: { none: 0, small: 4, medium: 8, large: 12, pill: 24 },
   iconSize: { small: 20, medium: 24, large: 40 },
   iconWeight: 300,
@@ -1061,21 +1061,95 @@ export const themeOptions: ThemeOptions = {
     },
     MuiTabs: {
       styleOverrides: {
-        indicator: ({ theme }) => ({
-          height: 3,
-          borderRadius: 3,
-          backgroundColor: theme.palette.primary.main,
+        root: ({ theme }) => ({
+          minHeight: theme.spacing(5),
+        }),
+        scroller: ({ theme }) => ({
+          variants: [
+            {
+              props: { orientation: "horizontal" },
+              style: {
+                boxShadow: `inset 0 -${tokens.stroke.thin}px 0 ${theme.palette.status.faded}`,
+                ".MuiTabs-scrollButtons ~ &": {
+                  paddingLeft: theme.spacing(1.25),
+                },
+                "&:not(:last-child)": { paddingRight: theme.spacing(1.25) },
+              },
+            },
+          ],
+        }),
+        list: ({ theme }) => ({
+          gap: theme.spacing(0.5),
+          variants: [{ props: { orientation: "vertical" }, style: { gap: 0 } }],
+        }),
+        indicator: { display: "none" },
+        scrollButtons: ({ theme }) => ({
+          color: theme.palette.text.secondary,
+          opacity: 1,
+          "& .MuiSvgIcon-root": {
+            fontSize: theme.typography.pxToRem(tokens.iconSize.medium),
+          },
+          "&.Mui-disabled": { opacity: 0 },
         }),
       },
     },
     MuiTab: {
       styleOverrides: {
         root: ({ theme }) => ({
-          textTransform: "none",
-          fontWeight: 600,
-          "&.Mui-selected": { color: theme.palette.text.primary },
+          fontSize: theme.typography.body1.fontSize,
+          fontWeight: theme.typography.fontWeightMedium,
+          lineHeight: "1.5rem",
+          minHeight: theme.spacing(5),
+          minWidth: theme.spacing(15),
+          padding: theme.spacing(0.875, 1.375),
+          color: theme.palette.text.secondaryDefault,
+          border: `${tokens.stroke.thin}px solid ${theme.palette.status.faded}`,
+          borderRadius: `${tokens.radius.small}px ${tokens.radius.small}px 0 0`,
+          "&:hover": { backgroundColor: theme.palette.status.hovered },
+          "&.Mui-selected": {
+            color: theme.palette.text.primary,
+            backgroundColor: theme.palette.background.paper,
+            borderTop: `${tokens.stroke.extraThick}px solid ${theme.palette.status.selected}`,
+            borderBottomColor: "transparent",
+            padding: theme.spacing(0.5, 1.375, 0.875),
+          },
+          "&.Mui-focusVisible": {
+            boxShadow: `inset 0 0 0 ${tokens.stroke.thick}px ${theme.palette.status.keyboardFocus}`,
+          },
+          "&.Mui-disabled": { color: theme.palette.text.disabled },
         }),
       },
+    },
+    HdrukTab: {
+      variants: [
+        { props: { length: "narrow" }, style: { minWidth: 0 } },
+        {
+          props: { orientation: "vertical" },
+          style: ({ theme }) => ({
+            border: 0,
+            borderRadius: 0,
+            padding: theme.spacing(1, 1.5),
+            alignItems: "flex-start",
+            justifyContent: "flex-start",
+            textAlign: "left",
+            "&.Mui-selected": {
+              border: 0,
+              borderRight: `${tokens.stroke.extraThick}px solid ${theme.palette.status.selected}`,
+              padding: theme.spacing(1, 1, 1, 1.5),
+            },
+          }),
+        },
+        {
+          props: { orientation: "vertical", indicatorPlacement: "left" },
+          style: ({ theme }) => ({
+            "&.Mui-selected": {
+              borderRight: 0,
+              borderLeft: `${tokens.stroke.extraThick}px solid ${theme.palette.status.selected}`,
+              padding: theme.spacing(1, 1.5, 1, 1),
+            },
+          }),
+        },
+      ],
     },
   },
 };

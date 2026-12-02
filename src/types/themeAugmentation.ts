@@ -10,6 +10,7 @@ import type { LoadingProps } from "@/components/Loading";
 import type { MenuDropdownProps } from "@/components/MenuDropdown";
 import type { MenuItemProps } from "@/components/MenuItem";
 import type { TableCellProps } from "@/components/TableCell";
+import type { TabProps, TabsProps } from "@/components/Tabs";
 import type {
   PaletteColorOptions,
   ComponentsOverrides,
@@ -99,6 +100,11 @@ declare module "@mui/material/styles" {
     HdrukDateRangePicker: Partial<DateRangePickerProps>;
     HdrukDropdown: Partial<DropdownProps>;
     HdrukTableCell: Partial<TableCellProps>;
+    HdrukTabs: Partial<TabsProps>;
+    HdrukTab: Partial<
+      TabProps &
+        Pick<TabsProps, "length" | "orientation" | "indicatorPlacement">
+    >;
   }
   interface ComponentNameToClassKey {
     HdrukButton: "root";
@@ -150,6 +156,8 @@ declare module "@mui/material/styles" {
       | "footer";
     HdrukDropdown: "root" | "placeholder" | "list";
     HdrukTableCell: "root" | "description";
+    HdrukTabs: "root";
+    HdrukTab: "root";
   }
   interface Components<Theme = unknown> extends PickerComponents<Theme> {
     HdrukButton?: {
@@ -211,6 +219,16 @@ declare module "@mui/material/styles" {
       defaultProps?: ComponentsPropsList["HdrukTableCell"];
       styleOverrides?: ComponentsOverrides<Theme>["HdrukTableCell"];
       variants?: ComponentsVariants<Theme>["HdrukTableCell"];
+    };
+    HdrukTabs?: {
+      defaultProps?: ComponentsPropsList["HdrukTabs"];
+      styleOverrides?: ComponentsOverrides<Theme>["HdrukTabs"];
+      variants?: ComponentsVariants<Theme>["HdrukTabs"];
+    };
+    HdrukTab?: {
+      defaultProps?: ComponentsPropsList["HdrukTab"];
+      styleOverrides?: ComponentsOverrides<Theme>["HdrukTab"];
+      variants?: ComponentsVariants<Theme>["HdrukTab"];
     };
   }
 }
