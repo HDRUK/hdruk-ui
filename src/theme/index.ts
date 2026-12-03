@@ -570,6 +570,37 @@ export const themeOptions: ThemeOptions = {
       },
     },
 
+    /* ----- Checkboxes & Radios ----- */
+    MuiCheckbox: {
+      defaultProps: { disableRipple: true },
+      styleOverrides: {
+        root: { padding: 0 },
+      },
+    },
+    MuiRadio: {
+      defaultProps: { disableRipple: true },
+      styleOverrides: {
+        root: { padding: 0 },
+      },
+    },
+    MuiFormControlLabel: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          marginLeft: 0,
+          marginRight: 0,
+          gap: theme.spacing(1),
+          color: theme.palette.text.secondaryDefault,
+          "&.Mui-error": { color: theme.palette.text.error },
+        }),
+      },
+    },
+    MuiFormGroup: {
+      styleOverrides: {
+        root: ({ theme }) => ({ rowGap: theme.spacing(1) }),
+        row: ({ theme }) => ({ columnGap: theme.spacing(2.5) }),
+      },
+    },
+
     /* ----- Selects / Menus / Dropdowns ----- */
     MuiSelect: {
       defaultProps: { displayEmpty: true },

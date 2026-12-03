@@ -283,3 +283,33 @@ describe("Banner theme integration", () => {
     expect(style.backgroundColor).toBe("rgb(41, 35, 92)");
   });
 });
+
+describe("Banner suppress row", () => {
+  const row = () => screen.getByRole("checkbox").closest("label")!;
+
+  it("keeps the form row's gap off the suppress row", () => {
+    render(
+      <Banner closable suppressible>
+        Message
+      </Banner>
+    );
+
+    expect(getComputedStyle(row()).gap).toBe("0");
+  });
+
+  it("leaves its subtitle2 label to Typography", () => {
+    render(
+      <Banner closable suppressible>
+        Message
+      </Banner>
+    );
+
+    const cls = [...row().classList].find(c => c.startsWith("css-"));
+    const labelRules = Array.from(document.styleSheets)
+      .flatMap(sheet => Array.from(sheet.cssRules))
+      .map(rule => rule.cssText)
+      .filter(text => text.startsWith(`.${cls} .MuiFormControlLabel-label`));
+
+    expect(labelRules.join()).not.toMatch(/font-(weight|size)/);
+  });
+});

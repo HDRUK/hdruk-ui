@@ -72,6 +72,7 @@ export const BannerSuppress = styled(MuiFormControlLabel, {
   slot: "Suppress",
 })(({ theme }) => ({
   margin: 0,
+  gap: 0,
   color: theme.palette.info.contrastText,
 }));
 

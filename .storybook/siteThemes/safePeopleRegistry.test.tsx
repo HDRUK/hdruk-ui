@@ -1,4 +1,5 @@
 import { Button } from "@/components/Button";
+import { Checkbox } from "@/components/Checkbox";
 import { Icon } from "@/components/Icon";
 import { IconButton } from "@/components/IconButton";
 import { MenuItem } from "@/components/MenuItem";
@@ -132,5 +133,18 @@ describe("safe people registry menu items", () => {
     render(<MenuItem>Projects</MenuItem>, spr);
 
     expect(styleOf("Projects").color).toBe("rgb(44, 44, 44)");
+  });
+});
+
+describe("safe people registry checkboxes", () => {
+  it("marks a checked box with a magenta square on white", () => {
+    render(<Checkbox defaultChecked />, spr);
+
+    const style = getComputedStyle(
+      screen.getByRole("checkbox").nextElementSibling!
+    );
+    expect(style.backgroundColor).toBe("rgb(255, 255, 255)");
+    expect(style.color).toBe("rgb(190, 55, 163)");
+    expect(screen.queryByTestId("CheckIcon")).not.toBeInTheDocument();
   });
 });

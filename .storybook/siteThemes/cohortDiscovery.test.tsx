@@ -1,8 +1,10 @@
 import { List, ListItemButton } from "@mui/material";
 import { Button } from "@/components/Button";
+import { Checkbox } from "@/components/Checkbox";
 import { Icon } from "@/components/Icon";
 import { IconButton } from "@/components/IconButton";
 import { MenuItem } from "@/components/MenuItem";
+import { Radio } from "@/components/Radio";
 import { tokens } from "@/theme";
 import { render, screen } from "../../test/renderWithTheme";
 import { cohortDiscoveryThemeOptions } from "./cohortDiscovery";
@@ -158,5 +160,52 @@ describe("cohort discovery menu items", () => {
       getComputedStyle(screen.getByRole("button", { name: "Queries" }))
         .boxShadow
     ).toBe("inset 0 -3px 0 #384B91");
+  });
+});
+
+describe("cohort discovery checkboxes and radios", () => {
+  const iconOf = (role: "checkbox" | "radio") =>
+    getComputedStyle(screen.getByRole(role).nextElementSibling!);
+
+  it("rounds the checkbox 8px with a 1px border on the page grey", () => {
+    render(<Checkbox />, cd);
+
+    const style = iconOf("checkbox");
+    expect(style.borderRadius).toBe(`${tokens.radius.medium}px`);
+    expect(style.borderTopWidth).toBe("1px");
+    expect(style.backgroundColor).toBe("rgb(250, 250, 250)");
+  });
+
+  it("thins the radio's border on the page grey", () => {
+    render(<Radio />, cd);
+
+    const style = iconOf("radio");
+    expect(style.borderRadius).toBe("50%");
+    expect(style.borderTopWidth).toBe("1px");
+    expect(style.backgroundColor).toBe("rgb(250, 250, 250)");
+  });
+
+  it("marks a checked box with a green square on the page grey", () => {
+    render(<Checkbox defaultChecked />, cd);
+
+    const style = iconOf("checkbox");
+    expect(style.backgroundColor).toBe("rgb(250, 250, 250)");
+    expect(style.color).toBe("rgb(75, 126, 89)");
+    expect(screen.queryByTestId("CheckIcon")).not.toBeInTheDocument();
+  });
+
+  it("keeps a checked tick box CD's success green over the resting fill", () => {
+    render(<Checkbox variant="tick" defaultChecked />, cd);
+
+    const icon = screen.getByRole("checkbox").nextElementSibling!;
+    const cls = [...icon.classList].find(c => c.startsWith("css-"));
+    const checkedRules = Array.from(document.styleSheets)
+      .flatMap(sheet => Array.from(sheet.cssRules ?? []))
+      .map(rule => rule.cssText)
+      .filter(text => text.startsWith(`.Mui-checked>.${cls}`));
+
+    expect(checkedRules).toEqual([
+      expect.stringContaining("background-color: #4B7E59;"),
+    ]);
   });
 });

@@ -1,5 +1,6 @@
 export * from "./Banner";
 export * from "./Button";
+export * from "./Checkbox";
 export * from "./Chip";
 export * from "./DateRangeCalendar";
 export * from "./DateRangePicker";
@@ -10,6 +11,7 @@ export * from "./LeftNav";
 export * from "./Loading";
 export * from "./MenuDropdown";
 export * from "./MenuItem";
+export * from "./Radio";
 export * from "./SearchBar";
 export * from "./TableCell";
 export * from "./Tabs";

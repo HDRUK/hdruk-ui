@@ -123,6 +123,9 @@ export const safePeopleRegistryThemeOptions: ThemeOptions = {
   },
 
   components: {
+    HdrukCheckbox: {
+      defaultProps: { variant: "fill" },
+    },
     MuiIconButton: {
       styleOverrides: {
         root: ({ theme }) => ({
