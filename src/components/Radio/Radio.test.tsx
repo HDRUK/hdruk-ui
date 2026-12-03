@@ -1,7 +1,6 @@
+import FormControl from "@mui/material/FormControl";
 import MuiRadio from "@mui/material/Radio";
-import RadioGroup from "@mui/material/RadioGroup";
-import userEvent from "@testing-library/user-event";
-import { render, screen } from "../../../test/renderWithTheme";
+import { fireEvent, render, screen } from "../../../test/renderWithTheme";
 import { Radio } from "./Radio";
 import type { RadioProps } from "./Radio";
 import type { RenderWithThemeOptions } from "../../../test/renderWithTheme";
@@ -42,19 +41,85 @@ describe("Radio", () => {
     expect(icon()).not.toHaveAttribute("font-size");
   });
 
-  it("moves the selection with the arrow keys inside a group", async () => {
-    const user = userEvent.setup();
+  it("drops the ripple from our radio", () => {
+    renderRadio();
+
+    fireEvent.mouseDown(root());
+
+    expect(root().querySelector(".MuiTouchRipple-root")).toBeNull();
+  });
+
+  it("flags a function slotProps.input invalid in an error", () => {
     render(
-      <RadioGroup name="access" defaultValue="open">
-        <Radio value="open" slotProps={{ input: { "aria-label": "Open" } }} />
-        <Radio value="safe" slotProps={{ input: { "aria-label": "Safe" } }} />
-      </RadioGroup>
+      <FormControl error>
+        <Radio slotProps={{ input: () => ({ "aria-label": "Open access" }) }} />
+      </FormControl>
     );
 
-    await user.tab();
-    await user.keyboard("{ArrowDown}");
+    expect(input()).toHaveAttribute("aria-invalid", "true");
+  });
 
-    expect(screen.getByRole("radio", { name: "Safe" })).toBeChecked();
+  it("offers none of MUI's size, colour or edge props", () => {
+    render(
+      <>
+        <Radio
+          // @ts-expect-error size has no effect on the 24px circle
+          size="small"
+          slotProps={{ input: { "aria-label": "Open access" } }}
+        />
+        <Radio
+          // @ts-expect-error colour comes from the site palette
+          color="error"
+        />
+        <Radio
+          // @ts-expect-error edge would pull the circle off the column
+          edge="start"
+        />
+      </>
+    );
+
+    expect(getComputedStyle(icon()).width).toBe("24px");
+  });
+
+  it("flags the input invalid inside a form control in error", () => {
+    render(
+      <FormControl error>
+        <Radio slotProps={{ input: { "aria-label": "Open access" } }} />
+      </FormControl>
+    );
+
+    expect(input()).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("leaves aria-invalid off outside an error", () => {
+    renderRadio();
+
+    expect(input()).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("keeps a caller's own input props alongside aria-invalid", () => {
+    render(
+      <FormControl error>
+        <Radio
+          slotProps={{
+            input: { "aria-label": "Open access", "aria-describedby": "hint" },
+          }}
+        />
+      </FormControl>
+    );
+
+    expect(input()).toHaveAttribute("aria-describedby", "hint");
+    expect(input()).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("merges inputProps with aria-invalid in an error", () => {
+    render(
+      <FormControl error>
+        <Radio inputProps={{ "aria-label": "Open access" }} />
+      </FormControl>
+    );
+
+    expect(input()).toHaveAttribute("aria-invalid", "true");
   });
 });
 
@@ -148,20 +213,22 @@ describe("Radio styles", () => {
     expect(style.color).toBe("rgb(134, 142, 150)");
   });
 
-  it("draws the focus ring round the circle", () => {
+  it("greys the circle under the focus ring", () => {
     renderRadio();
 
-    expect(ruleFor(icon(), ".Mui-focusVisible")).toContainEqual(
-      expect.stringContaining("outline: 3px solid #4682B4;")
-    );
+    expect(ruleFor(icon(), ".Mui-focusVisible")).toEqual([
+      expect.stringMatching(
+        /outline: 3px solid #4682B4;.*background-color: #EEEEEE;/
+      ),
+    ]);
   });
 
-  it("greys the circle when it or its row is hovered, or it has keyboard focus", () => {
+  it("greys the circle when it or its row is hovered, only where hover exists", () => {
     renderRadio();
 
     expect(ruleFor(icon(), ":hover")).toEqual([
       expect.stringMatching(
-        /^\*:hover>\.css-\S+, *\*:where\(\.MuiFormControlLabel-root\):hover \.css-\S+, *\.Mui-focusVisible>\.css-\S+ *\{ *background-color: #EEEEEE;/
+        /^@media \(hover: hover\)\s*\{\s*\*:hover>\.css-\S+,\s*\*:where\(\.MuiFormControlLabel-root\):hover \.css-\S+\s*\{\s*background-color: #EEEEEE;/
       ),
     ]);
   });

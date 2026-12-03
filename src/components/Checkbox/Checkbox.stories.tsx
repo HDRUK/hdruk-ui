@@ -2,6 +2,9 @@ import * as React from "react";
 import { Stack } from "@mui/material";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
+import FormGroup from "@mui/material/FormGroup";
+import FormHelperText from "@mui/material/FormHelperText";
+import FormLabel from "@mui/material/FormLabel";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
@@ -9,6 +12,7 @@ import TableRow from "@mui/material/TableRow";
 import { TableCell } from "../TableCell";
 import { Checkbox } from "./Checkbox";
 import type { CheckboxProps } from "./Checkbox";
+import type { FormControlProps } from "@mui/material/FormControl";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof Checkbox> = {
@@ -63,7 +67,7 @@ export const States: Story = {
 
 export const Labelled: Story = {
   render: ({ slotProps: _slotProps, ...args }) => (
-    <Stack alignItems="flex-start">
+    <FormGroup>
       <FormControlLabel
         control={<Checkbox {...args} />}
         label="Send me updates"
@@ -83,7 +87,7 @@ export const Labelled: Story = {
           label="I agree to the terms of use"
         />
       </FormControl>
-    </Stack>
+    </FormGroup>
   ),
 };
 
@@ -134,4 +138,53 @@ export const TableSelection: Story = {
       </Table>
     );
   },
+};
+
+const DATA_TYPES = ["Genomics", "Imaging", "Electronic health records"];
+
+const DataTypes = ({
+  helperText,
+  ...props
+}: Pick<FormControlProps, "error" | "required" | "disabled"> & {
+  row?: boolean;
+  helperText?: string;
+}) => {
+  const helperTextId = React.useId();
+  const { row, ...controlProps } = props;
+
+  return (
+    <FormControl
+      component="fieldset"
+      aria-describedby={helperText ? helperTextId : undefined}
+      aria-disabled={controlProps.disabled || undefined}
+      {...controlProps}>
+      <FormLabel component="legend" sx={{ mb: 1 }}>
+        Data types
+      </FormLabel>
+      <FormGroup row={row}>
+        {DATA_TYPES.map(label => (
+          <FormControlLabel key={label} control={<Checkbox />} label={label} />
+        ))}
+      </FormGroup>
+      {helperText ? (
+        <FormHelperText id={helperTextId} sx={{ mt: 1 }}>
+          {helperText}
+        </FormHelperText>
+      ) : null}
+    </FormControl>
+  );
+};
+
+export const Group: Story = {
+  render: () => <DataTypes helperText="Choose at least one" />,
+};
+
+export const GroupStates: Story = {
+  render: () => (
+    <Stack spacing={4}>
+      <DataTypes row />
+      <DataTypes error required helperText="Choose at least one data type" />
+      <DataTypes disabled />
+    </Stack>
+  ),
 };

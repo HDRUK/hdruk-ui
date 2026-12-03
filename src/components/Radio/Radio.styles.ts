@@ -1,10 +1,5 @@
-import type * as React from "react";
-import FormControl from "@mui/material/FormControl";
 import { formControlLabelClasses } from "@mui/material/FormControlLabel";
-import FormHelperText from "@mui/material/FormHelperText";
-import FormLabel from "@mui/material/FormLabel";
 import MuiRadio from "@mui/material/Radio";
-import RadioGroup from "@mui/material/RadioGroup";
 import { styled } from "@mui/material/styles";
 import { focusRing, tokens } from "../../theme";
 import type { RadioProps } from "./Radio";
@@ -37,15 +32,19 @@ export const RadioIcon = styled("span", {
   // `*` stops Emotion attaching the pseudo-class to the circle itself, and
   // :where keeps the row's hover at the circle's own weight, so the
   // disabled fill below still wins.
-  [`*:hover > &, *:where(.${formControlLabelClasses.root}):hover &, .Mui-focusVisible > &`]:
-    {
+  "@media (hover: hover)": {
+    [`*:hover > &, *:where(.${formControlLabelClasses.root}):hover &`]: {
       backgroundColor: theme.palette.status.hovered,
     },
+  },
   ".Mui-disabled > &": {
     backgroundColor: theme.palette.status.disabled,
     color: theme.palette.status.faded,
   },
-  ".Mui-focusVisible > &": focusRing(theme),
+  ".Mui-focusVisible > &": {
+    ...focusRing(theme),
+    backgroundColor: theme.palette.status.hovered,
+  },
   variants: [
     {
       props: { checked: true },
@@ -60,28 +59,4 @@ export const RadioIcon = styled("span", {
       },
     },
   ],
-}));
-
-export const RadioFieldRoot = styled(FormControl, {
-  name: "HdrukRadioField",
-  slot: "Root",
-})({}) as typeof FormControl;
-
-export const RadioFieldLabel = styled(FormLabel, {
-  name: "HdrukRadioField",
-  slot: "Label",
-})<{ component?: React.ElementType }>(({ theme }) => ({
-  marginBottom: theme.spacing(1),
-}));
-
-export const RadioFieldGroup = styled(RadioGroup, {
-  name: "HdrukRadioField",
-  slot: "Group",
-})({});
-
-export const RadioFieldHelperText = styled(FormHelperText, {
-  name: "HdrukRadioField",
-  slot: "HelperText",
-})(({ theme }) => ({
-  marginTop: theme.spacing(1),
 }));

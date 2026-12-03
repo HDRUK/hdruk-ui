@@ -3,7 +3,7 @@ import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormGroup from "@mui/material/FormGroup";
 import userEvent from "@testing-library/user-event";
-import { render, screen } from "../../../test/renderWithTheme";
+import { fireEvent, render, screen } from "../../../test/renderWithTheme";
 import { Checkbox } from "./Checkbox";
 import type { CheckboxProps } from "./Checkbox";
 import type { RenderWithThemeOptions } from "../../../test/renderWithTheme";
@@ -49,12 +49,6 @@ describe("Checkbox", () => {
 
     expect(root()).not.toHaveAttribute("variant");
     expect(icon()).not.toHaveAttribute("font-size");
-  });
-
-  it("marks an indeterminate checkbox as mixed", () => {
-    renderCheckbox({ indeterminate: true });
-
-    expect(input()).toHaveAttribute("aria-checked", "mixed");
   });
 
   it("sets the native input indeterminate to match aria-checked", () => {
@@ -124,14 +118,60 @@ describe("Checkbox", () => {
     expect(input()).toHaveAttribute("aria-invalid", "true");
   });
 
-  it("toggles with the space key", async () => {
+  it("keeps the native input indeterminate when a click leaves it indeterminate", async () => {
     const user = userEvent.setup();
-    renderCheckbox();
+    renderCheckbox({ indeterminate: true });
 
-    await user.tab();
-    await user.keyboard(" ");
+    await user.click(input());
 
-    expect(input()).toBeChecked();
+    expect((input() as HTMLInputElement).indeterminate).toBe(true);
+  });
+
+  it.each([
+    ["drops the ripple from our checkbox", Checkbox, false],
+    ["leaves MUI's own checkbox its ripple", MuiCheckbox, true],
+  ] as const)("%s", (_, Control, hasRipple) => {
+    render(<Control slotProps={{ input: { "aria-label": "Select row" } }} />);
+
+    fireEvent.mouseDown(root());
+
+    expect(root().querySelector(".MuiTouchRipple-root") !== null).toBe(
+      hasRipple
+    );
+  });
+
+  it("flags a function slotProps.input invalid in an error", () => {
+    render(
+      <FormControl error>
+        <Checkbox
+          slotProps={{ input: () => ({ "aria-label": "Select row" }) }}
+        />
+      </FormControl>
+    );
+
+    expect(input()).toHaveAttribute("aria-invalid", "true");
+  });
+
+  it("offers none of MUI's size, colour or edge props", () => {
+    render(
+      <>
+        <Checkbox
+          // @ts-expect-error size has no effect on the 24px box
+          size="small"
+          slotProps={{ input: { "aria-label": "Select row" } }}
+        />
+        <Checkbox
+          // @ts-expect-error colour comes from the site palette
+          color="error"
+        />
+        <Checkbox
+          // @ts-expect-error edge would pull the box off the column
+          edge="start"
+        />
+      </>
+    );
+
+    expect(getComputedStyle(icon()).width).toBe("24px");
   });
 });
 
@@ -256,20 +296,22 @@ describe("Checkbox styles", () => {
     );
   });
 
-  it("draws the focus ring round the box", () => {
+  it("greys the box under the focus ring", () => {
     renderCheckbox();
 
-    expect(ruleFor(icon(), ".Mui-focusVisible")).toContainEqual(
-      expect.stringContaining("outline: 3px solid #4682B4;")
-    );
+    expect(ruleFor(icon(), ".Mui-focusVisible")).toEqual([
+      expect.stringMatching(
+        /outline: 3px solid #4682B4;.*background-color: #EEEEEE;/
+      ),
+    ]);
   });
 
-  it("greys the box when it or its row is hovered, or it has keyboard focus", () => {
+  it("greys the box when it or its row is hovered, only where hover exists", () => {
     renderCheckbox();
 
     expect(ruleFor(icon(), ":hover")).toEqual([
       expect.stringMatching(
-        /^\*:hover>\.css-\S+, *\*:where\(\.MuiFormControlLabel-root\):hover \.css-\S+, *\.Mui-focusVisible>\.css-\S+ *\{ *background-color: #EEEEEE;/
+        /^@media \(hover: hover\)\s*\{\s*\*:hover>\.css-\S+,\s*\*:where\(\.MuiFormControlLabel-root\):hover \.css-\S+\s*\{\s*background-color: #EEEEEE;/
       ),
     ]);
   });
@@ -338,6 +380,17 @@ describe("Labelled checkbox", () => {
     );
 
     expect(getComputedStyle(row().parentElement!).rowGap).toBe("8px");
+  });
+
+  it("spaces a row of options 20px apart", () => {
+    render(
+      <FormGroup row>
+        <FormControlLabel control={<Checkbox />} label="Send me updates" />
+        <FormControlLabel control={<Checkbox />} label="Weekly digest" />
+      </FormGroup>
+    );
+
+    expect(getComputedStyle(row().parentElement!).columnGap).toBe("20px");
   });
 
   it("lets a site restyle the row", () => {

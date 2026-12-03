@@ -572,13 +572,11 @@ export const themeOptions: ThemeOptions = {
 
     /* ----- Checkboxes & Radios ----- */
     MuiCheckbox: {
-      defaultProps: { disableRipple: true },
       styleOverrides: {
         root: { padding: 0 },
       },
     },
     MuiRadio: {
-      defaultProps: { disableRipple: true },
       styleOverrides: {
         root: { padding: 0 },
       },

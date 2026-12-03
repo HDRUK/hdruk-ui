@@ -1,10 +1,5 @@
-import type * as React from "react";
 import MuiCheckbox from "@mui/material/Checkbox";
-import FormControl from "@mui/material/FormControl";
 import { formControlLabelClasses } from "@mui/material/FormControlLabel";
-import FormGroup from "@mui/material/FormGroup";
-import FormHelperText from "@mui/material/FormHelperText";
-import FormLabel from "@mui/material/FormLabel";
 import { styled } from "@mui/material/styles";
 import { focusRing, tokens } from "../../theme";
 import type { CheckboxProps, CheckboxVariant } from "./Checkbox";
@@ -40,15 +35,19 @@ export const CheckboxIcon = styled("span", {
   // `*` stops Emotion attaching the pseudo-class to the box itself, and
   // :where keeps the row's hover at the box's own weight, so the checked
   // and disabled fills below still win.
-  [`*:hover > &, *:where(.${formControlLabelClasses.root}):hover &, .Mui-focusVisible > &`]:
-    {
+  "@media (hover: hover)": {
+    [`*:hover > &, *:where(.${formControlLabelClasses.root}):hover &`]: {
       backgroundColor: theme.palette.status.hovered,
     },
+  },
   ".Mui-disabled > &": {
     backgroundColor: theme.palette.status.disabled,
     color: theme.palette.status.faded,
   },
-  ".Mui-focusVisible > &": focusRing(theme),
+  ".Mui-focusVisible > &": {
+    ...focusRing(theme),
+    backgroundColor: theme.palette.status.hovered,
+  },
   variants: [
     {
       props: { checked: true, variant: "tick" },
@@ -86,28 +85,4 @@ export const CheckboxIcon = styled("span", {
       },
     },
   ],
-}));
-
-export const CheckboxFieldRoot = styled(FormControl, {
-  name: "HdrukCheckboxField",
-  slot: "Root",
-})({}) as typeof FormControl;
-
-export const CheckboxFieldLabel = styled(FormLabel, {
-  name: "HdrukCheckboxField",
-  slot: "Label",
-})<{ component?: React.ElementType }>(({ theme }) => ({
-  marginBottom: theme.spacing(1),
-}));
-
-export const CheckboxFieldGroup = styled(FormGroup, {
-  name: "HdrukCheckboxField",
-  slot: "Group",
-})({});
-
-export const CheckboxFieldHelperText = styled(FormHelperText, {
-  name: "HdrukCheckboxField",
-  slot: "HelperText",
-})(({ theme }) => ({
-  marginTop: theme.spacing(1),
 }));

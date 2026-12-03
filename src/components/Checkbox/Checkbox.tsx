@@ -5,12 +5,15 @@ import CheckIcon from "@mui/icons-material/Check";
 import { CheckboxProps as MuiCheckboxProps } from "@mui/material/Checkbox";
 import { useFormControl } from "@mui/material/FormControl";
 import { useThemeProps } from "@mui/material/styles";
-import { useForkRef } from "@mui/material/utils";
+import { mergeSlotProps, useForkRef } from "@mui/material/utils";
 import { CheckboxIcon, CheckboxRoot } from "./Checkbox.styles";
 
 export type CheckboxVariant = "tick" | "fill";
 
-export interface CheckboxProps extends MuiCheckboxProps {
+export interface CheckboxProps extends Omit<
+  MuiCheckboxProps,
+  "size" | "color" | "edge"
+> {
   /** How a checked box is marked: a tick on a filled box, or a filled square. */
   variant?: CheckboxVariant;
 }
@@ -23,6 +26,7 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
       slotProps,
       inputProps,
       inputRef,
+      onChange,
       ...rest
     } = props;
     const { indeterminate = false } = rest;
@@ -38,7 +42,15 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
     );
     const handleInputRef = useForkRef(inputRef, syncIndeterminate);
 
-    const inputSlot = slotProps?.input;
+    const handleChange = (
+      event: React.ChangeEvent<HTMLInputElement>,
+      checked: boolean
+    ) => {
+      event.target.indeterminate = indeterminate;
+      if (onChange) {
+        onChange(event, checked);
+      }
+    };
 
     return (
       <CheckboxRoot
@@ -59,20 +71,16 @@ export const Checkbox = React.forwardRef<HTMLButtonElement, CheckboxProps>(
             ownerState={{ variant, checked: false, indeterminate: true }}
           />
         }
+        disableRipple
         {...rest}
+        onChange={handleChange}
         inputRef={handleInputRef}
-        slotProps={
-          typeof inputSlot === "function"
-            ? slotProps
-            : {
-                ...slotProps,
-                input: {
-                  "aria-invalid": formControl?.error || undefined,
-                  ...inputProps,
-                  ...inputSlot,
-                },
-              }
-        }
+        slotProps={{
+          ...slotProps,
+          input: mergeSlotProps(slotProps?.input ?? inputProps, {
+            "aria-invalid": formControl?.error || undefined,
+          }),
+        }}
         ownerState={{ ...rest, variant }}
       />
     );

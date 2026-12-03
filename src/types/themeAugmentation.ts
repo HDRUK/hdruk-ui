@@ -1,6 +1,6 @@
 import type { BannerProps } from "@/components/Banner";
 import type { ButtonProps } from "@/components/Button";
-import type { CheckboxFieldProps, CheckboxProps } from "@/components/Checkbox";
+import type { CheckboxProps } from "@/components/Checkbox";
 import type { ChipProps } from "@/components/Chip";
 import type { DateRangeCalendarProps } from "@/components/DateRangeCalendar";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
@@ -10,7 +10,7 @@ import type { LeftNavProps } from "@/components/LeftNav";
 import type { LoadingProps } from "@/components/Loading";
 import type { MenuDropdownProps } from "@/components/MenuDropdown";
 import type { MenuItemProps } from "@/components/MenuItem";
-import type { RadioFieldProps, RadioProps } from "@/components/Radio";
+import type { RadioProps } from "@/components/Radio";
 import type { TableCellProps } from "@/components/TableCell";
 import type { TabProps, TabsProps } from "@/components/Tabs";
 import type {
@@ -108,9 +108,7 @@ declare module "@mui/material/styles" {
         Pick<TabsProps, "length" | "orientation" | "indicatorPlacement">
     >;
     HdrukCheckbox: Partial<CheckboxProps>;
-    HdrukCheckboxField: Partial<CheckboxFieldProps>;
     HdrukRadio: Partial<RadioProps>;
-    HdrukRadioField: Partial<RadioFieldProps>;
   }
   interface ComponentNameToClassKey {
     HdrukButton: "root";
@@ -165,9 +163,7 @@ declare module "@mui/material/styles" {
     HdrukTabs: "root";
     HdrukTab: "root";
     HdrukCheckbox: "root" | "icon";
-    HdrukCheckboxField: "root" | "label" | "group" | "helperText";
     HdrukRadio: "root" | "icon";
-    HdrukRadioField: "root" | "label" | "group" | "helperText";
   }
   interface Components<Theme = unknown> extends PickerComponents<Theme> {
     HdrukButton?: {
@@ -245,20 +241,10 @@ declare module "@mui/material/styles" {
       styleOverrides?: ComponentsOverrides<Theme>["HdrukCheckbox"];
       variants?: ComponentsVariants<Theme>["HdrukCheckbox"];
     };
-    HdrukCheckboxField?: {
-      defaultProps?: ComponentsPropsList["HdrukCheckboxField"];
-      styleOverrides?: ComponentsOverrides<Theme>["HdrukCheckboxField"];
-      variants?: ComponentsVariants<Theme>["HdrukCheckboxField"];
-    };
     HdrukRadio?: {
       defaultProps?: ComponentsPropsList["HdrukRadio"];
       styleOverrides?: ComponentsOverrides<Theme>["HdrukRadio"];
       variants?: ComponentsVariants<Theme>["HdrukRadio"];
-    };
-    HdrukRadioField?: {
-      defaultProps?: ComponentsPropsList["HdrukRadioField"];
-      styleOverrides?: ComponentsOverrides<Theme>["HdrukRadioField"];
-      variants?: ComponentsVariants<Theme>["HdrukRadioField"];
     };
   }
 }
