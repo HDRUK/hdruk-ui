@@ -131,6 +131,24 @@ export const cohortDiscoveryThemeOptions: ThemeOptions = {
     HdrukLoading: {
       defaultProps: { color: "primary" },
     },
+    HdrukCheckbox: {
+      defaultProps: { variant: "fill" },
+      styleOverrides: {
+        icon: ({ theme }) => ({
+          borderWidth: tokens.stroke.thin,
+          borderRadius: tokens.radius.medium,
+          backgroundColor: theme.palette.background.default,
+        }),
+      },
+    },
+    HdrukRadio: {
+      styleOverrides: {
+        icon: ({ theme }) => ({
+          borderWidth: tokens.stroke.thin,
+          backgroundColor: theme.palette.background.default,
+        }),
+      },
+    },
     HdrukButton: {
       defaultProps: {
         purposeMap: {

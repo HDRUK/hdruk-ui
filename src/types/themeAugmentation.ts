@@ -1,5 +1,6 @@
 import type { BannerProps } from "@/components/Banner";
 import type { ButtonProps } from "@/components/Button";
+import type { CheckboxProps } from "@/components/Checkbox";
 import type { ChipProps } from "@/components/Chip";
 import type { DateRangeCalendarProps } from "@/components/DateRangeCalendar";
 import type { DateRangePickerProps } from "@/components/DateRangePicker";
@@ -9,6 +10,7 @@ import type { LeftNavProps } from "@/components/LeftNav";
 import type { LoadingProps } from "@/components/Loading";
 import type { MenuDropdownProps } from "@/components/MenuDropdown";
 import type { MenuItemProps } from "@/components/MenuItem";
+import type { RadioProps } from "@/components/Radio";
 import type { TableCellProps } from "@/components/TableCell";
 import type { TabProps, TabsProps } from "@/components/Tabs";
 import type {
@@ -105,6 +107,8 @@ declare module "@mui/material/styles" {
       TabProps &
         Pick<TabsProps, "length" | "orientation" | "indicatorPlacement">
     >;
+    HdrukCheckbox: Partial<CheckboxProps>;
+    HdrukRadio: Partial<RadioProps>;
   }
   interface ComponentNameToClassKey {
     HdrukButton: "root";
@@ -158,6 +162,8 @@ declare module "@mui/material/styles" {
     HdrukTableCell: "root" | "description";
     HdrukTabs: "root";
     HdrukTab: "root";
+    HdrukCheckbox: "root" | "icon";
+    HdrukRadio: "root" | "icon";
   }
   interface Components<Theme = unknown> extends PickerComponents<Theme> {
     HdrukButton?: {
@@ -229,6 +235,16 @@ declare module "@mui/material/styles" {
       defaultProps?: ComponentsPropsList["HdrukTab"];
       styleOverrides?: ComponentsOverrides<Theme>["HdrukTab"];
       variants?: ComponentsVariants<Theme>["HdrukTab"];
+    };
+    HdrukCheckbox?: {
+      defaultProps?: ComponentsPropsList["HdrukCheckbox"];
+      styleOverrides?: ComponentsOverrides<Theme>["HdrukCheckbox"];
+      variants?: ComponentsVariants<Theme>["HdrukCheckbox"];
+    };
+    HdrukRadio?: {
+      defaultProps?: ComponentsPropsList["HdrukRadio"];
+      styleOverrides?: ComponentsOverrides<Theme>["HdrukRadio"];
+      variants?: ComponentsVariants<Theme>["HdrukRadio"];
     };
   }
 }
