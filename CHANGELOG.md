@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/HDRUK/hdruk-ui/compare/v1.16.0...v1.17.0) (2026-12-04)
+
+
+### Features
+
+* **GAT-9381:** Add checkbox and radio components ([#73](https://github.com/HDRUK/hdruk-ui/issues/73)) ([3a21b24](https://github.com/HDRUK/hdruk-ui/commit/3a21b244ad9829c4dfe2f429dafeee9889edb043))
+
 # [1.16.0](https://github.com/HDRUK/hdruk-ui/compare/v1.15.0...v1.16.0) (2026-12-02)
 
 
