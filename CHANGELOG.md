@@ -1,3 +1,10 @@
+# [1.18.0](https://github.com/HDRUK/hdruk-ui/compare/v1.17.0...v1.18.0) (2026-12-14)
+
+
+### Features
+
+* **GAT-9382:** add icon reference and entity icons ([#74](https://github.com/HDRUK/hdruk-ui/issues/74)) ([5bb4236](https://github.com/HDRUK/hdruk-ui/commit/5bb423668be42f8d2518f807323b33d88528fd89))
+
 # [1.17.0](https://github.com/HDRUK/hdruk-ui/compare/v1.16.0...v1.17.0) (2026-12-04)
 
 
