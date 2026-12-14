@@ -57,7 +57,7 @@ export const Icons: Story = {
           <Chip
             {...args}
             color={color}
-            icon={<Icon name="expand_more" />}
+            icon={<Icon name="keyboard_arrow_down" />}
             iconPosition="end"
             onClick={() => {}}
           />
@@ -65,7 +65,7 @@ export const Icons: Story = {
             {...args}
             color={color}
             variant="outlined"
-            icon={<Icon name="expand_more" />}
+            icon={<Icon name="keyboard_arrow_down" />}
             iconPosition="end"
             onClick={() => {}}
           />

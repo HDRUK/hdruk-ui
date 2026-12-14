@@ -59,7 +59,7 @@ export default function DesktopNav({
               variant="text"
               endIcon={
                 <Icon
-                  name="expand_more"
+                  name="keyboard_arrow_down"
                   sx={theme => ({
                     color: theme.palette.primary.contrastText,
                   })}

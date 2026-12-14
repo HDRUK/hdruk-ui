@@ -2,16 +2,17 @@ import { Icon } from "../Icon";
 import { MenuDropdown } from "../MenuDropdown";
 import { MenuItem } from "../MenuItem";
 import { LeftNav } from "./LeftNav";
+import type { IconName } from "../../icons";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-const links: [string, string][] = [
-  ["Dashboard", "space_dashboard"],
+const links: [string, IconName][] = [
+  ["Dashboard", "dashboard_2"],
   ["Team Members", "groups"],
   ["Library", "bookmark"],
   ["Saved searches", "saved_search"],
 ];
 
-const sections: [string, string, string[]][] = [
+const sections: [string, IconName, string[]][] = [
   [
     "Integrations",
     "cloud_upload",

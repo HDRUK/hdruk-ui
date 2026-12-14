@@ -78,7 +78,7 @@ export const Default: Story = {
               {row.count.toLocaleString("en-GB")}
             </TableCell>
             <TableCell {...args}>
-              <Button endIcon={<Icon name="expand_more" />}>Label</Button>
+              <Button endIcon={<Icon name="keyboard_arrow_down" />}>Label</Button>
             </TableCell>
             <TableCell {...args}>
               <IconButton aria-label={`Save ${row.dataset}`}>

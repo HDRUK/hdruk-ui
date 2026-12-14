@@ -3,7 +3,10 @@ import { resolve } from "path";
 import { defineConfig } from "tsup";
 
 const CLIENT_ENTRIES = { index: "src/index.ts" };
-const SERVER_SAFE_ENTRIES = { theme: "src/theme/index.ts" };
+const SERVER_SAFE_ENTRIES = {
+  theme: "src/theme/index.ts",
+  icons: "src/icons/index.ts",
+};
 
 export default defineConfig({
   entry: { ...CLIENT_ENTRIES, ...SERVER_SAFE_ENTRIES },
