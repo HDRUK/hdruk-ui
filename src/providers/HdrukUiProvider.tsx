@@ -27,7 +27,7 @@ export interface UiProviderProps {
 
 const GOOGLE_FONTS = {
   text: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap",
-  icon: `https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,${tokens.iconWeight},0,0&display=block`,
+  icon: `https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,${tokens.iconWeight},0..1,0&display=block`,
 };
 
 export function HdrukUiProvider({

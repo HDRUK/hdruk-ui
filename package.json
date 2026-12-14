@@ -18,6 +18,9 @@
     "*": {
       "theme": [
         "./dist/theme.d.ts"
+      ],
+      "icons": [
+        "./dist/icons.d.ts"
       ]
     }
   },
@@ -120,6 +123,11 @@
       "types": "./dist/theme.d.ts",
       "import": "./dist/theme.js",
       "require": "./dist/theme.cjs"
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "import": "./dist/icons.js",
+      "require": "./dist/icons.cjs"
     },
     "./package.json": "./package.json",
     "./dist/*": "./dist/*"

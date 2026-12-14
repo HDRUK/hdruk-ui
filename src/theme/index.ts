@@ -1067,6 +1067,9 @@ export const themeOptions: ThemeOptions = {
       styleOverrides: {
         root: {
           fontVariationSettings: `'wght' ${tokens.iconWeight}`,
+          "&.MuiIcon-filled": {
+            fontVariationSettings: `'FILL' 1, 'wght' ${tokens.iconWeight}`,
+          },
         },
         fontSizeLarge: ({ theme }) => ({
           fontSize: theme.typography.pxToRem(tokens.iconSize.large),

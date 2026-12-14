@@ -2,7 +2,7 @@ import { render, screen } from "../../../test/renderWithTheme";
 import { Icon } from "../Icon";
 import { Chip } from "./Chip";
 
-const chevron = <Icon name="expand_more" />;
+const chevron = <Icon name="keyboard_arrow_down" />;
 
 describe("Chip", () => {
   it("forwards a ref to the chip element", () => {
@@ -16,15 +16,17 @@ describe("Chip", () => {
   it("keeps the icon before the label by default", () => {
     render(<Chip label="Draft" icon={chevron} />);
 
-    expect(getComputedStyle(screen.getByText("expand_more")).order).not.toBe(
-      "1"
-    );
+    expect(
+      getComputedStyle(screen.getByText("keyboard_arrow_down")).order
+    ).not.toBe("1");
   });
 
   it("moves the icon after the label when iconPosition is end", () => {
     render(<Chip label="Draft" icon={chevron} iconPosition="end" />);
 
-    expect(getComputedStyle(screen.getByText("expand_more")).order).toBe("1");
+    expect(
+      getComputedStyle(screen.getByText("keyboard_arrow_down")).order
+    ).toBe("1");
   });
 
   it("keeps the delete icon last when iconPosition is end", () => {

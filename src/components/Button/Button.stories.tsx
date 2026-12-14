@@ -74,7 +74,7 @@ export const WithIcons: Story = {
       <Button purpose="secondary" endIcon={<Icon name="arrow_forward" />}>
         Next
       </Button>
-      <Button purpose="destructive" startIcon={<Icon name="delete" />}>
+      <Button purpose="destructive" startIcon={<Icon name="delete_forever" />}>
         Delete
       </Button>
     </Stack>

@@ -47,7 +47,7 @@ describe("HdrukUiProvider font loading", () => {
     );
   });
 
-  it("requests only the icon font instance the theme renders, blocking until it loads", () => {
+  it("requests the icon font with only the weight the theme renders and both fills, blocking until it loads", () => {
     rtlRender(
       <HdrukUiProvider loadIconFont>
         <span>content</span>
@@ -56,7 +56,7 @@ describe("HdrukUiProvider font loading", () => {
 
     const href = fontLinks()[0].getAttribute("href");
 
-    expect(href).toContain(`opsz,wght,FILL,GRAD@24,${tokens.iconWeight},0,0`);
+    expect(href).toContain(`opsz,wght,FILL,GRAD@24,${tokens.iconWeight},0..1,0`);
     expect(href).toContain("display=block");
   });
 
